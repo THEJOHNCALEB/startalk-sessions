@@ -1,7 +1,7 @@
 @using StarTalkSessions.Models
 @{
-    ViewData["Title"] = "Shows and episodes";
-    ViewBag.MetaDescription = "Listen to long-form talk shows, interviews and live conversations from the studio — new episodes, featured shows and the full archive.";
+    ViewData["Title"] = "Star Talk Sessions";
+    ViewBag.MetaDescription = "Explore Star Talk's media platforms, stories, interviews and humanitarian work.";
 
     var categories = (List<Category>)ViewBag.Categories ?? new();
     var content = ViewBag.HomeContent as Dictionary<string, List<HomeContent>> ?? new();
@@ -125,7 +125,10 @@
             </svg>
 
             <div class="ed-spotlight__copy">
-                <p class="ed-spotlight__kicker">@spotlight.Kicker</p>
+                @if (!string.IsNullOrWhiteSpace(spotlight.Kicker))
+                {
+                    <p class="ed-spotlight__kicker">@spotlight.Kicker</p>
+                }
                 <h2 class="ed-spotlight__title">@spotlight.Title</h2>
                 <p class="ed-spotlight__desc">@spotlight.Summary</p>
                 <div class="ed-spotlight__actions">
@@ -146,8 +149,8 @@
     <section class="ed-channels">
         <div class="ed-shell">
             <div class="ed-section__head" style="border-top:0">
-                <h2 class="ed-section__title">Featured shows</h2>
-                <a href="/media" class="ed-channels__all">All shows &gt;</a>
+                <h2 class="ed-section__title">Star Talk platforms</h2>
+                <a href="/media" class="ed-channels__all">Explore our platform &gt;</a>
             </div>
             <div class="ed-channels__grid">
                 @for (var i = 0; i < channels.Count; i++)
@@ -177,7 +180,7 @@
     <section class="ed-section ed-section--spaced">
         <div class="ed-shell">
             <div class="ed-section__head">
-                <h2 class="ed-section__title"><a href="/programmes">From the archive <span class="ed-section__chevron">&gt;</span></a></h2>
+                <h2 class="ed-section__title"><a href="/programmes">Our media family <span class="ed-section__chevron">&gt;</span></a></h2>
                 <div class="ed-carousel-nav" data-carousel-nav>
                     <button type="button" class="ed-carousel-btn" data-carousel-prev aria-label="Previous episodes">
                         <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg>
@@ -221,7 +224,7 @@
     <section class="ed-section ed-section--spaced">
         <div class="ed-shell">
             <div class="ed-section__head">
-                <h2 class="ed-section__title">Explore by category</h2>
+                <h2 class="ed-section__title">EXPLORE STAR TALK</h2>
             </div>
             <div class="ed-category-grid">
                 @foreach (var cat in categories)
