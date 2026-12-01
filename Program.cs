@@ -633,10 +633,12 @@ async Task SeedHomeContentAsync(IServiceProvider services)
         await db.DeleteAsync(extra.Id, ctl);
     }
 
-    if (existing.Any(x => x.Section == "hero" && x.Title == "Beyond Entertainment. Creating Impact.")
+    if (existing.Any(x => x.Section == "hero" && x.Title == "Beyond Entertainment. Creating Impact."
+            && x.ImageUrl == "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?q=80&w=1600&auto=format&fit=crop")
         && existing.Any(x => x.Section == "spotlight" && x.Kicker == "" && x.Title == "Be Part of the Change")
         && existing.Any(x => x.Section == "recommended" && x.SortOrder == 3 && x.Kicker == "Political Desk" && x.Title == "Manifestos and leadership")
-        && existing.Any(x => x.Section == "recommended" && x.SortOrder == 4 && x.Kicker == "Star Talk Junior" && x.Title == "The voice of young people"))
+        && existing.Any(x => x.Section == "recommended" && x.SortOrder == 4 && x.Kicker == "Star Talk Junior" && x.Title == "The voice of young people")
+        && existing.Any(x => x.Section == "recommended" && x.SortOrder == 5 && x.Summary == "Discover the latest updates from our media team."))
     {
         logger.LogInformation("Homepage copy already updated.");
         return;
@@ -644,13 +646,13 @@ async Task SeedHomeContentAsync(IServiceProvider services)
 
     var items = new List<HomeContent>
     {
-        new() { Section = "hero", Kicker = "YOUR VOICE. YOUR STORY. YOUR IMPACT.", Title = "Beyond Entertainment. Creating Impact.", Summary = "A platform for entertainment, leadership, humanity, creativity and the next generation.", Duration = "Explore Our Platform", ImageUrl = "https://images.unsplash.com/photo-1519501025264-65ba15a82390?q=80&w=800&auto=format&fit=crop", TargetUrl = "/media", SortOrder = 1 },
+        new() { Section = "hero", Kicker = "YOUR VOICE. YOUR STORY. YOUR IMPACT.", Title = "Beyond Entertainment. Creating Impact.", Summary = "A platform for entertainment, leadership, humanity, creativity and the next generation.", Duration = "Explore Our Platform", ImageUrl = "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?q=80&w=1600&auto=format&fit=crop", TargetUrl = "/media", SortOrder = 1 },
         new() { Section = "spotlight", Kicker = "", Title = "Be Part of the Change", Summary = "Support our humanitarian programmes and help us build a better society.", Duration = "DONATE TO STAR TALK CARES", ImageUrl = "https://images.unsplash.com/photo-1598387993281-cecf8b71a8f8?q=80&w=800&auto=format&fit=crop", TargetUrl = "/support#support-details", SortOrder = 1 },
         new() { Section = "recommended", Kicker = "Star Talk Cares", Title = "Humanity and support", Duration = "Explore", ImageUrl = "https://images.unsplash.com/photo-1519501025264-65ba15a82390?q=80&w=800&auto=format&fit=crop", TargetUrl = "/media", SortOrder = 1 },
         new() { Section = "recommended", Kicker = "Celebrity & Awards", Title = "Recognition and entertainment", Duration = "Explore", ImageUrl = "https://images.unsplash.com/photo-1478737270239-2f02b77fc618?q=80&w=800&auto=format&fit=crop", TargetUrl = "/media", SortOrder = 2 },
         new() { Section = "recommended", Kicker = "Political Desk", Title = "Manifestos and leadership", Duration = "Explore", ImageUrl = "https://images.unsplash.com/photo-1500534623283-312aade485b7?q=80&w=800&auto=format&fit=crop", TargetUrl = "/media", SortOrder = 3 },
         new() { Section = "recommended", Kicker = "Star Talk Junior", Title = "The voice of young people", Duration = "Explore", ImageUrl = "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=800&auto=format&fit=crop", TargetUrl = "/media", SortOrder = 4 },
-        new() { Section = "recommended", Kicker = "LATEST FROM STAR TALK", Title = "News, interviews and exclusive stories", Duration = "Read more", ImageUrl = "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=800&auto=format&fit=crop", TargetUrl = "/media", SortOrder = 5 },
+        new() { Section = "recommended", Kicker = "LATEST FROM STAR TALK", Title = "News, interviews and exclusive stories", Summary = "Discover the latest updates from our media team.", Duration = "Read more", ImageUrl = "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=800&auto=format&fit=crop", TargetUrl = "/media", SortOrder = 5 },
         new() { Section = "recommended", Kicker = "Be Part of the Change", Title = "DONATE TO STAR TALK CARES", Duration = "Support", ImageUrl = "https://images.unsplash.com/photo-1504711434969-e33886168f5c?q=80&w=800&auto=format&fit=crop", TargetUrl = "/support#support-details", SortOrder = 6 },
         new() { Section = "archive", Kicker = "PARENT MEDIA BRAND", Title = "STAR TALK TV", Duration = "Media & broadcasting", ImageUrl = "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=800&auto=format&fit=crop", TargetUrl = "/programmes", SortOrder = 1 },
         new() { Section = "archive", Kicker = "STAR TALK CARES", Title = "Humanitarian services", Duration = "Support", ImageUrl = "https://images.unsplash.com/photo-1490604001847-b712b0c2f967?q=80&w=800&auto=format&fit=crop", TargetUrl = "/programmes", SortOrder = 2 },

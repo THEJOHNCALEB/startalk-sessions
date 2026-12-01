@@ -2,6 +2,7 @@
 @using System.Text.Json
 @{
     var siteName = (ViewBag.StoreName as string) ?? Store.Name;
+    var homeMediaPortal = ViewData["HomeMediaPortal"] is true;
     var pageTitle = ViewData["Title"]?.ToString();
     var metaTitle = string.IsNullOrWhiteSpace(pageTitle) || pageTitle == siteName
         ? $"{siteName} — Conversations worth staying for"
@@ -46,9 +47,9 @@
     <meta name="description" content="@metaDescription" />
     <meta name="robots" content="@robots" />
     <meta name="application-name" content="@siteName" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="@(homeMediaPortal ? "dark" : "light")" />
     <meta name="format-detection" content="telephone=no" />
-    <meta name="theme-color" content="#141414" />
+    <meta name="theme-color" content="@(homeMediaPortal ? "#000000" : "#141414")" />
     <link rel="canonical" href="@canonicalUrl" />
     <link rel="alternate" hreflang="en" href="@canonicalUrl" />
     <link rel="alternate" hreflang="x-default" href="@canonicalUrl" />
@@ -135,7 +136,7 @@
         [data-config] [data-opt].active { border-color: #141414; color: #141414; }
     </style>
 </head>
-<body class="font-sans bg-white text-brand-900 antialiased">
+<body class="font-sans bg-white text-brand-900 antialiased @(homeMediaPortal ? "home-media-portal" : "")">
     @await Html.PartialAsync("_Header")
     @await Component.InvokeAsync("BannerAds", new { placement = "header" })
 
