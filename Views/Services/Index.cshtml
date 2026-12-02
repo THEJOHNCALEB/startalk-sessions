@@ -20,7 +20,7 @@
         var s = services[i];
         <article id="@s.Slug" class="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-center">
             <div class="@(i % 2 == 1 ? "lg:order-2" : "") overflow-hidden rounded-2xl border border-brand-200">
-                <img src="@s.ImageUrl" alt="@s.Title" loading="lazy" class="h-72 w-full object-cover" />
+                <img src="@CloudinaryMedia.Url(s.ImageUrl)" alt="@s.Title" loading="lazy" class="h-72 w-full object-cover" />
             </div>
             <div class="@(i % 2 == 1 ? "lg:order-1" : "")">
                 <span class="text-xs font-semibold uppercase tracking-widest text-neutral-400">@s.Eyebrow — 0@(i + 1)</span>

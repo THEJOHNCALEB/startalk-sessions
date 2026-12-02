@@ -11,11 +11,11 @@
                 @if ((@ad.ImageUrl ?? "").EndsWith(".mp4", StringComparison.OrdinalIgnoreCase)
                     || (@ad.ImageUrl ?? "").EndsWith(".webm", StringComparison.OrdinalIgnoreCase))
                 {
-                    <video src="@ad.ImageUrl" class="h-auto w-full" autoplay muted loop playsinline preload="metadata"></video>
+                    <video src="@CloudinaryMedia.Url(ad.ImageUrl)" class="h-auto w-full" autoplay muted loop playsinline preload="metadata"></video>
                 }
                 else
                 {
-                    <img src="@ad.ImageUrl" alt="@ad.Title" loading="lazy" class="h-auto w-full object-cover" />
+                    <img src="@CloudinaryMedia.Url(ad.ImageUrl)" alt="@ad.Title" loading="lazy" class="h-auto w-full object-cover" />
                 }
             </a>
         }

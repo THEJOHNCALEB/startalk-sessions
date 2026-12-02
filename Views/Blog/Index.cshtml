@@ -30,7 +30,7 @@
         {
             <a href="/blog/@post.Slug" class="group flex flex-col overflow-hidden rounded-2xl border border-brand-200 bg-white transition hover:border-brand-300 hover:shadow-lg">
                 <div class="overflow-hidden">
-                    <img src="@post.CoverImage" alt="@post.Title" loading="lazy" class="h-52 w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                    <img src="@CloudinaryMedia.Url(post.CoverImage)" alt="@post.Title" loading="lazy" class="h-52 w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                 </div>
                 <div class="flex flex-1 flex-col p-5">
                     <span class="text-xs font-semibold uppercase tracking-widest text-neutral-400">@post.Tag · @post.ReadTime</span>

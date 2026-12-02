@@ -1,7 +1,7 @@
 @model StarTalkSessions.Models.Product
 @{
-    var img = Model.Images.FirstOrDefault() ?? "";
-    var img2 = Model.Images.Count > 1 ? Model.Images[1] : img;
+    var img = CloudinaryMedia.Url(Model.Images.FirstOrDefault());
+    var img2 = Model.Images.Count > 1 ? CloudinaryMedia.Url(Model.Images[1]) : img;
 }
 <article class="product-card group flex h-full flex-col overflow-hidden border border-neutral-300 bg-white transition hover:border-black" data-product-card data-slug="@Model.Slug">
     <div class="product-media relative overflow-hidden">

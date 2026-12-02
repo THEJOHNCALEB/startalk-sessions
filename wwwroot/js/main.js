@@ -13,6 +13,40 @@
     return cur.s + val.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
   }
 
+  var cloudinaryCloud = (document.querySelector('meta[name="cloudinary-cloud"]') || {}).content || 'demo';
+  var cloudinaryLogo = (document.querySelector('meta[name="cloudinary-logo"]') || {}).content || '';
+  var videoExtsGlobal = ['.mp4', '.webm', '.mov', '.m4v'];
+
+  function isVideoUrl(u) {
+    var lower = String(u || '').toLowerCase();
+    return videoExtsGlobal.some(function (e) { return lower.indexOf(e) > -1; });
+  }
+
+  function cloudinaryDeliver(publicId, resourceType) {
+    var id = String(publicId || '').replace(/^\/+/, '').split('/').map(encodeURIComponent).join('/');
+    return 'https://res.cloudinary.com/' + cloudinaryCloud + '/' + resourceType + '/upload/f_auto,q_auto/' + id;
+  }
+
+  function cloudinaryFetch(url, resourceType) {
+    var escaped = String(url).replace(/\?/g, '%3F').replace(/&/g, '%26').replace(/#/g, '%23').replace(/ /g, '%20');
+    return 'https://res.cloudinary.com/' + cloudinaryCloud + '/' + resourceType + '/fetch/f_auto,q_auto/' + escaped;
+  }
+
+  function cloudinaryUrl(value) {
+    var v = String(value == null ? '' : value).trim();
+    if (!v) return cloudinaryLogo;
+    if (v.indexOf('data:') === 0) return v;
+    if (v.indexOf('//res.cloudinary.com/') === 0) return 'https:' + v;
+    if (v.indexOf('res.cloudinary.com/') > -1) {
+      return v.indexOf('http') === 0 ? v.replace(/^http:/, 'https:') : 'https://' + v.replace(/^\/+/, '');
+    }
+    if (/^https?:\/\//i.test(v)) return cloudinaryFetch(v, isVideoUrl(v) ? 'video' : 'image');
+    if (v.indexOf('/images/logo') === 0) return cloudinaryLogo;
+    return cloudinaryDeliver(v, isVideoUrl(v) ? 'video' : 'image');
+  }
+
+  window.stsCloudinaryUrl = cloudinaryUrl;
+
   function renderPrices(root) {
     (root || document).querySelectorAll('[data-usd]').forEach(function (el) {
       var v = el.getAttribute('data-usd');
@@ -91,7 +125,7 @@
     wrap.innerHTML = cart.map(function (c) {
       var varLine = (c.variants || []).map(function (v) { return v.name; }).join(' · ');
       return '<div class="flex items-center gap-3 py-4" data-cart-row="' + c.id + '">' +
-        (c.image ? '<img src="' + c.image + '" alt="" loading="lazy" class="h-16 w-16 shrink-0 rounded-lg border border-brand-100 object-cover">' : '') +
+        (c.image ? '<img src="' + window.stsCloudinaryUrl(c.image) + '" alt="" loading="lazy" class="h-16 w-16 shrink-0 rounded-lg border border-brand-100 object-cover">' : '') +
         '<div class="min-w-0 flex-1"><a class="block truncate text-sm font-medium text-brand-900 hover:underline" href="' + c.url + '">' + c.name + '</a>' +
         (varLine ? '<span class="block truncate text-xs text-neutral-400">' + varLine + '</span>' : '') +
         '<div class="mt-1.5 inline-flex items-center gap-2 rounded-lg border border-brand-200"><button type="button" class="px-2 py-0.5 text-neutral-500 hover:text-brand-900" data-cart-minus="' + c.id + '">−</button><span class="min-w-4 text-center text-xs font-semibold text-brand-900">' + c.qty + '</span><button type="button" class="px-2 py-0.5 text-neutral-500 hover:text-brand-900" data-cart-plus="' + c.id + '">+</button></div>' +
@@ -141,7 +175,7 @@
     wrap.innerHTML = wishlist.map(function (w) {
       var isInCart = cart.some(function (c) { return c.slug === w.slug; });
       return '<div class="wish-item flex items-start gap-3 py-4" data-wish-row="' + (w.slug || '') + '">' +
-        (w.image ? '<img src="' + w.image + '" alt="" loading="lazy" class="h-14 w-14 shrink-0 rounded-lg border border-brand-100 object-cover">' : '') +
+        (w.image ? '<img src="' + cloudinaryUrl(w.image) + '" alt="" loading="lazy" class="h-14 w-14 shrink-0 rounded-lg border border-brand-100 object-cover">' : '') +
         '<div class="wi-info min-w-0 flex-1"><a class="block truncate text-sm font-medium text-brand-900 hover:underline" href="' + w.url + '">' + w.name + '</a>' +
         '<span class="block truncate text-xs text-neutral-400">' + (w.category || '') + '</span></div>' +
         (w.price ? '<strong class="text-sm font-bold text-brand-900">' + money(w.price) + '</strong>' : '') +
@@ -287,7 +321,7 @@
         }
         results.innerHTML = res.map(function (r) {
           return '<a class="search-result flex items-center gap-3 rounded-xl px-3 py-2.5 transition hover:bg-brand-50" href="' + r.url + '">' +
-            (r.image ? '<img src="' + r.image + '" alt="" loading="lazy" class="h-11 w-11 shrink-0 rounded-lg object-cover">' : '<span class="sr-type flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-brand-100 text-xs font-bold uppercase text-neutral-500">' + r.type + '</span>') +
+            (r.image ? '<img src="' + cloudinaryUrl(r.image) + '" alt="" loading="lazy" class="h-11 w-11 shrink-0 rounded-lg object-cover">' : '<span class="sr-type flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-brand-100 text-xs font-bold uppercase text-neutral-500">' + r.type + '</span>') +
             '<div class="min-w-0 flex-1"><span class="sr-name block truncate text-sm font-medium text-brand-900">' + escapeHtml(r.name) + '</span>' +
             '<span class="sr-sub block truncate text-xs text-neutral-400">' + (r.type === 'post' ? 'Journal · ' : '') + escapeHtml(r.sub || '') + '</span></div>' +
             (r.price ? '<span class="sr-price text-sm font-semibold text-brand-900">' + money(r.price) + '</span>' : '') +
@@ -314,7 +348,7 @@
       : '<a href="/custom-session" class="flex-1 rounded-lg bg-brand-700 px-4 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-brand-500">Request a Quote</a>';
     root.innerHTML =
       '<div class="grid grid-cols-1 gap-6 sm:grid-cols-2">' +
-      '<div class="overflow-hidden rounded-xl border border-brand-100"><img src="' + payload.image + '" alt="' + escapeHtml(payload.name) + '" class="h-full w-full object-cover"></div>' +
+      '<div class="overflow-hidden rounded-xl border border-brand-100"><img src="' + cloudinaryUrl(payload.image) + '" alt="' + escapeHtml(payload.name) + '" class="h-full w-full object-cover"></div>' +
       '<div class="quickview-info">' +
       '<span class="product-category text-xs font-semibold uppercase tracking-widest text-neutral-400">' + escapeHtml(payload.category) + '</span>' +
       '<h3 class="mt-2 text-xl font-bold tracking-tight text-brand-900">' + escapeHtml(payload.name) + '</h3>' +
@@ -630,6 +664,7 @@
 
     function setMainMedia(url) {
       if (!mainImage) return;
+      url = cloudinaryUrl(url);
       var wrap = mainImage.parentElement;
       var el;
       if (isVid(url)) {
@@ -907,7 +942,7 @@
       if (list) {
         list.innerHTML = recent.map(function (r) {
           return '<a class="product-card recent-card group flex flex-col overflow-hidden rounded-2xl border border-brand-200 bg-white transition hover:border-brand-300 hover:shadow-lg" href="' + r.url + '">' +
-            '<div class="product-media relative"><img class="img-main h-40 w-full object-cover" src="' + r.image + '" alt="' + escapeHtml(r.name) + '"><span class="tag-custom absolute left-3 top-3 rounded-full bg-brand-700/90 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white">Recently viewed</span></div>' +
+            '<div class="product-media relative"><img class="img-main h-40 w-full object-cover" src="' + cloudinaryUrl(r.image) + '" alt="' + escapeHtml(r.name) + '"><span class="tag-custom absolute left-3 top-3 rounded-full bg-brand-700/90 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white">Recently viewed</span></div>' +
             '<div class="product-info flex-1 p-4"><span class="product-category text-xs font-semibold uppercase tracking-widest text-neutral-400">' + escapeHtml(r.category || '') + '</span>' +
             '<h3 class="product-name mt-1 text-sm font-semibold text-brand-900">' + escapeHtml(r.name) + '</h3>' +
             (r.price ? '<span class="price mt-1 block text-sm font-bold text-brand-900" data-usd="' + r.price + '"></span>' : '<span class="price mt-1 block text-sm font-semibold text-neutral-500">Request Custom Quote</span>') +
@@ -981,7 +1016,7 @@
       coItems.innerHTML = items.map(function (c) {
         var varLine = (c.variants || []).map(function (v) { return v.name; }).join(' · ');
         return '<div class="co-item flex items-center gap-3 py-3">' +
-          (c.image ? '<img class="co-item-img h-14 w-14 shrink-0 rounded-lg border border-brand-100 object-cover" src="' + c.image + '" alt="" loading="lazy">' : '<span class="co-item-img h-14 w-14 shrink-0 rounded-lg bg-brand-100"></span>') +
+          (c.image ? '<img class="co-item-img h-14 w-14 shrink-0 rounded-lg border border-brand-100 object-cover" src="' + window.stsCloudinaryUrl(c.image) + '" alt="" loading="lazy">' : '<span class="co-item-img h-14 w-14 shrink-0 rounded-lg bg-brand-100"></span>') +
           '<div class="co-item-info min-w-0 flex-1"><span class="co-item-name block truncate text-sm font-medium text-brand-900">' + c.name + '</span>' +
           (varLine ? '<span class="co-item-var block truncate text-xs text-neutral-400">' + varLine + '</span>' : '') +
           '<span class="co-item-qty block text-xs text-neutral-500">Qty ' + c.qty + '</span></div>' +

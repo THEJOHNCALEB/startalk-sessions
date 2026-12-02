@@ -12,10 +12,6 @@
     var archive = section("archive");
     var mediaItems = recommended.Take(4).ToList();
     var latestStory = recommended.FirstOrDefault(x => x.SortOrder == 5) ?? recommended.ElementAtOrDefault(4);
-    var siteSettings = ViewBag.Settings as Dictionary<string, string> ?? new(StringComparer.OrdinalIgnoreCase);
-    var heroPartner = siteSettings.TryGetValue("heroPartner", out var partner) && !string.IsNullOrWhiteSpace(partner)
-        ? partner
-        : "okayafrica";
     var brandCards = new[]
     {
         new { Title = "STAR TALK TV", Description = "Media & broadcasting", Icon = "tv" },
@@ -37,7 +33,7 @@
                 <div class="st-brand-family__copy">
                     <h1>STAR TALK SESSIONS LTD</h1>
                     <p>PARENT MEDIA BRAND</p>
-                    <a class="st-brand-family__button" href="/humanity">Explore Live Platforms</a>
+                    <a class="ed-btn mt-4" href="/humanity">Explore Live Platforms</a>
                 </div>
             </header>
 
@@ -88,8 +84,8 @@
         </section>
 
         <nav class="st-portal__actions" aria-label="Explore Star Talk">
-            <a class="st-button st-button--primary" href="/media">Explore Our Platform</a>
-            <a class="st-button st-button--secondary" href="/support#support-details">Support Our Mission</a>
+            <a class="ed-btn" href="/media">Explore Our Platform</a>
+            <a class="ed-btn ed-btn--outline" href="/support#support-details">Support Our Mission</a>
         </nav>
 
         @if (hero != null)
@@ -97,7 +93,6 @@
             <section class="st-hero" aria-label="Featured Star Talk story">
                 <a class="st-hero__media" href="@hero.TargetUrl" aria-label="@hero.Title">
                     <img src="@image(hero.ImageUrl)" alt="@hero.Title" fetchpriority="high" />
-                    <span class="st-hero__credit">@heroPartner</span>
                 </a>
             </section>
         }
@@ -132,7 +127,7 @@
         <section class="st-donation" aria-labelledby="st-donation-title">
             <h2 id="st-donation-title">@(spotlight?.Title ?? "Be Part of the Change")</h2>
             <p>@(spotlight?.Summary ?? "Support our humanitarian programmes and help us build a better society.")</p>
-            <a class="st-donation__button" href="@(spotlight?.TargetUrl ?? "/support#support-details")">
+            <a class="ed-btn w-full" href="@(spotlight?.TargetUrl ?? "/support#support-details")">
                 @(spotlight?.Duration ?? "DONATE TO STAR TALK CARES")
             </a>
         </section>

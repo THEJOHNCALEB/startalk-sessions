@@ -386,7 +386,7 @@ namespace StarTalkSessions.Controllers
             return RedirectToAction(nameof(Support));
         }
 
-        // ---------- Media library (local storage) ----------
+        // ---------- Media library (Cloudinary) ----------
         [HttpGet]
         public IActionResult Media()
         {
@@ -683,7 +683,6 @@ namespace StarTalkSessions.Controllers
             ("heroDescription", "Hero description", true),
             ("heroPrimaryLabel", "Primary button label", false),
             ("heroSecondaryLabel", "Secondary button label", false),
-            ("heroPartner", "Partner credit", false),
             ("exploreTitle", "Explore section title", false),
             ("exploreDescription", "Explore section description", false),
             ("latestTitle", "Latest section title", false),

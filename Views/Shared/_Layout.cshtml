@@ -19,7 +19,7 @@
     var requestPath = Context.Request.Path.Value ?? "/";
     if (!requestPath.StartsWith("/")) { requestPath = "/" + requestPath; }
     var canonicalUrl = siteUrl + requestPath;
-    var ogImageUrl = siteUrl + "/images/logo.png";
+    var ogImageUrl = CloudinaryMedia.Url("/images/logo.png");
     var privateArea = Context.Request.Path.StartsWithSegments("/Admin")
         || Context.Request.Path.StartsWithSegments("/Account")
         || Context.Request.Path.StartsWithSegments("/Auth")
@@ -50,6 +50,9 @@
     <meta name="color-scheme" content="light" />
     <meta name="format-detection" content="telephone=no" />
     <meta name="theme-color" content="#FFFFFF" />
+    <meta name="cloudinary-cloud" content="@CloudinaryMedia.CloudName" />
+    <meta name="cloudinary-logo" content="@ogImageUrl" />
+    <link rel="preconnect" href="https://res.cloudinary.com" />
     <link rel="canonical" href="@canonicalUrl" />
     <link rel="alternate" hreflang="en" href="@canonicalUrl" />
     <link rel="alternate" hreflang="x-default" href="@canonicalUrl" />
@@ -64,8 +67,8 @@
     <meta name="twitter:title" content="@metaTitle" />
     <meta name="twitter:description" content="@metaDescription" />
     <meta name="twitter:image" content="@ogImageUrl" />
-    <link rel="icon" type="image/png" href="/images/logo.png" />
-    <link rel="apple-touch-icon" href="/images/logo.png" />
+    <link rel="icon" type="image/png" href="@ogImageUrl" />
+    <link rel="apple-touch-icon" href="@ogImageUrl" />
     <script type="application/ld+json">@Html.Raw(schema.Replace("\"context\"", "\"@context\"").Replace("\"type\"", "\"@type\""))</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

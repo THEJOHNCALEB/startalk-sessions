@@ -11,7 +11,7 @@
         <div>
             <span class="text-xs font-semibold uppercase tracking-widest text-neutral-400">Library</span>
             <h1 class="mt-1 text-2xl font-bold tracking-tight text-brand-900 sm:text-3xl">Media</h1>
-            <p class="mt-1 text-sm text-neutral-500">Images up to 50MB · videos up to 600MB · hosted locally, served from /media/</p>
+            <p class="mt-1 text-sm text-neutral-500">Images up to 50MB · videos up to 600MB · hosted on Cloudinary, served globally</p>
         </div>
     </div>
 
@@ -41,11 +41,11 @@
                 <div class="flex aspect-video items-center justify-center overflow-hidden bg-brand-50">
                     @if (m.IsVideo)
                     {
-                        <video src="@m.Url" class="h-full w-full object-cover" muted playsinline preload="metadata"></video>
+                        <video src="@CloudinaryMedia.Url(m.Url)" class="h-full w-full object-cover" muted playsinline preload="metadata"></video>
                     }
                     else
                     {
-                        <img src="@m.Url" alt="@m.Name" loading="lazy" class="h-full w-full object-cover" />
+                        <img src="@CloudinaryMedia.Url(m.Url)" alt="@m.Name" loading="lazy" class="h-full w-full object-cover" />
                     }
                 </div>
                 <div class="space-y-2 p-3">

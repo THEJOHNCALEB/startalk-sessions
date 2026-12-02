@@ -44,7 +44,7 @@
                             <li class="flex items-center gap-3 py-3">
                                 @if (!string.IsNullOrEmpty(item.Image))
                                 {
-                                    <img src="@item.Image" alt="" loading="lazy" class="h-14 w-14 rounded-lg border border-brand-100 object-cover" />
+                                    <img src="@CloudinaryMedia.Url(item.Image)" alt="" loading="lazy" class="h-14 w-14 rounded-lg border border-brand-100 object-cover" />
                                 }
                                 <div class="min-w-0 flex-1">
                                     <strong class="block truncate text-sm text-brand-900">@item.ProductName</strong>

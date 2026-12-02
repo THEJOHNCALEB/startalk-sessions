@@ -1,5 +1,6 @@
 using StarTalkSessions.Data;
 using StarTalkSessions.Models;
+using StarTalkSessions.Utils;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using MongoDB.Bson;
 using MongoDB.Bson.Serialization;
@@ -99,6 +100,7 @@ await SeedDatabaseAsync(app.Services);
 await SeedAdminAsync(app.Services);
 await SeedHomeContentAsync(app.Services);
 await SeedSiteSettingsAsync(app.Services);
+await CloudinaryMedia.NormalizeDatabaseAsync(app.Services);
 
 app.Run();
 
@@ -698,7 +700,6 @@ async Task SeedSiteSettingsAsync(IServiceProvider services)
         ["heroDescription"] = "A platform for entertainment, leadership, humanity, creativity and the next generation.",
         ["heroPrimaryLabel"] = "Explore Our Platform",
         ["heroSecondaryLabel"] = "Support Our Mission",
-        ["heroPartner"] = "okayafrica",
         ["exploreTitle"] = "EXPLORE STAR TALK",
         ["exploreDescription"] = "Four ways into the conversation.",
         ["latestTitle"] = "LATEST FROM STAR TALK",

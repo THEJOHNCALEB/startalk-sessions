@@ -2,7 +2,7 @@
 @{
     ViewData["Title"] = Model.Name;
     var related = (List<StarTalkSessions.Models.Product>)ViewBag.Related ?? new();
-    var img = Model.Images.FirstOrDefault() ?? "";
+    var img = CloudinaryMedia.Url(Model.Images.FirstOrDefault());
     var wa = FunctionsWhatsApp();
     var whatsappNumber = ViewBag.WhatsappNumber?.ToString() ?? "";
     var supportPhone = ViewBag.SupportPhone?.ToString() ?? "";
@@ -19,7 +19,7 @@
     @{
         var videoExts = new[] { ".mp4", ".webm", ".mov", ".m4v" };
         Func<string, bool> isVid = u => !string.IsNullOrWhiteSpace(u) && videoExts.Any(e => u.EndsWith(e, StringComparison.OrdinalIgnoreCase));
-        var mainMedia = Model.Images.FirstOrDefault() ?? "";
+        var mainMedia = CloudinaryMedia.Url(Model.Images.FirstOrDefault());
         var mainIsVideo = isVid(mainMedia);
     }
     <div class="flex items-center justify-center overflow-hidden rounded-2xl border border-brand-200 bg-brand-50" data-zoom>
@@ -39,14 +39,14 @@
             <div class="flex gap-2 overflow-x-auto" data-thumbs>
                 @for (var i = 0; i < Model.Images.Count; i++)
                 {
-                    <button type="button" class="thumb h-20 w-20 shrink-0 overflow-hidden rounded-lg border-2 @(i == 0 ? "border-brand-600" : "border-transparent") transition" data-thumb="@Model.Images[i]" aria-label="Image @(i + 1)">
+                    <button type="button" class="thumb h-20 w-20 shrink-0 overflow-hidden rounded-lg border-2 @(i == 0 ? "border-brand-600" : "border-transparent") transition" data-thumb="@CloudinaryMedia.Url(Model.Images[i])" aria-label="Image @(i + 1)">
                         @if (isVid(Model.Images[i]))
                         {
-                            <video src="@Model.Images[i]" muted playsinline preload="metadata" class="h-full w-full object-cover"></video>
+                            <video src="@CloudinaryMedia.Url(Model.Images[i])" muted playsinline preload="metadata" class="h-full w-full object-cover"></video>
                         }
                         else
                         {
-                            <img src="@Model.Images[i]" alt="" loading="lazy" class="h-full w-full object-cover" />
+                            <img src="@CloudinaryMedia.Url(Model.Images[i])" alt="" loading="lazy" class="h-full w-full object-cover" />
                         }
                     </button>
                 }

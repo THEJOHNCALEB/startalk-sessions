@@ -26,7 +26,7 @@
             <a href="/custom-session" class="mt-6 inline-flex rounded-lg bg-brand-700 px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-500">Request a quote</a>
         </div>
         <div class="overflow-hidden rounded-2xl border border-brand-200">
-            <img src="@Model.ImageUrl" alt="@Model.Title" loading="lazy" class="h-80 w-full object-cover" />
+            <img src="@CloudinaryMedia.Url(Model.ImageUrl)" alt="@Model.Title" loading="lazy" class="h-80 w-full object-cover" />
         </div>
     </div>
 </section>

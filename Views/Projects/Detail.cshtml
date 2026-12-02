@@ -25,9 +25,9 @@
             <div class="pointer-events-none absolute left-3 top-3 z-10 rounded-full bg-brand-700/80 px-3 py-1 text-xs font-semibold text-white">Before</div>
             <div class="pointer-events-none absolute right-3 top-3 z-10 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-brand-900">After</div>
             <div class="relative h-[24rem] w-full">
-                <img src="@Model.BeforeImage" alt="Before — @Model.Title" class="absolute inset-0 h-full w-full object-cover" />
+                <img src="@CloudinaryMedia.Url(Model.BeforeImage)" alt="Before — @Model.Title" class="absolute inset-0 h-full w-full object-cover" />
                 <div class="ba-after absolute inset-0" style="--ba:50%">
-                    <img src="@Model.AfterImage" alt="After — @Model.Title" class="h-full w-full object-cover" />
+                    <img src="@CloudinaryMedia.Url(Model.AfterImage)" alt="After — @Model.Title" class="h-full w-full object-cover" />
                 </div>
                 <div class="pointer-events-none absolute inset-y-0 z-10 w-0.5 bg-white" style="left:var(--ba)" data-ba-handle></div>
             </div>
@@ -85,7 +85,7 @@
         <div class="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3">
             @foreach (var g in Model.Gallery)
             {
-                <img src="@g" alt="@Model.Title detail" loading="lazy" class="h-48 w-full rounded-xl border border-brand-100 object-cover sm:h-56" />
+                <img src="@CloudinaryMedia.Url(g)" alt="@Model.Title detail" loading="lazy" class="h-48 w-full rounded-xl border border-brand-100 object-cover sm:h-56" />
             }
         </div>
     }
@@ -106,7 +106,7 @@
                 {
                     <a href="/projects/@p.Slug" class="group flex flex-col overflow-hidden rounded-2xl border border-brand-200 bg-white transition hover:border-brand-300 hover:shadow-lg">
                         <div class="relative overflow-hidden">
-                            <img src="@p.CoverImage" alt="@p.Title" loading="lazy" class="h-44 w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                            <img src="@CloudinaryMedia.Url(p.CoverImage)" alt="@p.Title" loading="lazy" class="h-44 w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                             <span class="absolute left-3 top-3 rounded-full bg-brand-700/90 px-2.5 py-0.5 text-xs font-semibold text-white">@p.Segment</span>
                         </div>
                         <div class="p-5">
