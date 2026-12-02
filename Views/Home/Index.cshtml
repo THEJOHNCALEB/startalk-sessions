@@ -6,7 +6,6 @@
 
     var content = ViewBag.HomeContent as Dictionary<string, List<HomeContent>> ?? new();
     Func<string, List<HomeContent>> section = key => content.TryGetValue(key, out var list) ? list : new();
-    var hero = section("hero").FirstOrDefault();
     var spotlight = section("spotlight").FirstOrDefault();
     var recommended = section("recommended");
     var archive = section("archive");
@@ -28,12 +27,10 @@
     <div class="st-portal__shell">
         <section class="st-brand-family" aria-label="Star Talk media brands">
             <header class="st-brand-family__parent">
-                <img class="st-brand-family__image" src="@image(latestStory?.ImageUrl ?? hero?.ImageUrl)" alt="" fetchpriority="high" />
-                <span class="st-brand-family__shade" aria-hidden="true"></span>
                 <div class="st-brand-family__copy">
                     <h1>STAR TALK SESSIONS LTD</h1>
                     <p>PARENT MEDIA BRAND</p>
-                    <a class="ed-btn mt-4" href="/humanity">Explore Live Platforms</a>
+                    <a class="ed-btn ed-btn--light mt-4" href="/humanity">Explore Live Platforms</a>
                 </div>
             </header>
 
@@ -88,15 +85,6 @@
             <a class="ed-btn ed-btn--outline" href="/support#support-details">Support Our Mission</a>
         </nav>
 
-        @if (hero != null)
-        {
-            <section class="st-hero" aria-label="Featured Star Talk story">
-                <a class="st-hero__media" href="@hero.TargetUrl" aria-label="@hero.Title">
-                    <img src="@image(hero.ImageUrl)" alt="@hero.Title" fetchpriority="high" />
-                </a>
-            </section>
-        }
-
         <section class="st-stories" aria-labelledby="st-stories-title">
             <h2 class="st-section-title" id="st-stories-title">EXPLORE STAR TALK</h2>
             <div class="st-story-grid">
@@ -116,7 +104,7 @@
         <section class="st-latest" aria-labelledby="st-latest-title">
             <h2 class="st-section-title" id="st-latest-title">LATEST FROM STAR TALK</h2>
             <a class="st-latest__story" href="@(latestStory?.TargetUrl ?? "/media")">
-                <img class="st-latest__image" src="@image(latestStory?.ImageUrl ?? hero?.ImageUrl)" alt="" loading="lazy" decoding="async" />
+                <img class="st-latest__image" src="@image(latestStory?.ImageUrl)" alt="" loading="lazy" decoding="async" />
                 <span class="st-latest__copy">
                     <span class="st-latest__headline">@(latestStory?.Title ?? "News, interviews and exclusive stories")</span>
                     <span class="st-latest__description">@(string.IsNullOrWhiteSpace(latestStory?.Summary) ? "Discover the latest updates from our media team." : latestStory.Summary)</span>
