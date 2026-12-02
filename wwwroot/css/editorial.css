@@ -1898,17 +1898,14 @@ button:disabled,
 }
 
 body.home-media-portal {
-    --ed-canvas: #000000;
-    --ed-ink: #FFFFFF;
-    --ed-muted: #B3B3B3;
-    --ed-divider: #222222;
-    --ed-hairline: #222222;
-    --ed-dark: #000000;
-    --ed-dark-soft: #1E1E1E;
-    --ed-on-dark-muted: #B3B3B3;
-    background: #000000 !important;
-    color: #FFFFFF !important;
-    color-scheme: dark;
+    --ed-canvas: #FFFFFF;
+    --ed-ink: #141414;
+    --ed-muted: #545658;
+    --ed-divider: #DCDCDC;
+    --ed-hairline: #E6E8EA;
+    background: #FFFFFF !important;
+    color: #141414 !important;
+    color-scheme: light;
 }
 
 body.home-media-portal .ed-header,
@@ -1916,8 +1913,8 @@ body.home-media-portal .ed-util,
 body.home-media-portal .ed-primary-nav,
 body.home-media-portal .ed-footer,
 body.home-media-portal .ed-newsletter {
-    background: #000000;
-    color: #FFFFFF;
+    background: #FFFFFF;
+    color: #141414;
 }
 
 body.home-media-portal .ed-primary-nav__link.is-active {
@@ -1930,14 +1927,14 @@ body.home-media-portal .ed-support-fab {
 }
 
 .st-portal {
-    --st-plum: #1C181C;
-    --st-card: #1E1E1E;
+    --st-plum: #F5EFF3;
+    --st-card: #F1F1F1;
     --st-pink: #D82E7A;
     --st-cta: #E91E63;
     min-height: 100vh;
     padding: 20px 0 36px;
-    background: #000000;
-    color: #FFFFFF;
+    background: #FFFFFF;
+    color: #141414;
 }
 
 .st-portal__shell {
@@ -1946,16 +1943,48 @@ body.home-media-portal .ed-support-fab {
 }
 
 .st-brand-family__parent {
-    padding: 22px 18px 20px;
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    min-height: clamp(250px, 42vw, 340px);
+    align-items: flex-end;
+    overflow: hidden;
+    padding: 22px;
     border-radius: 16px;
     background: var(--st-plum);
-    text-align: center;
+    text-align: left;
+}
+
+.st-brand-family__image,
+.st-brand-family__shade {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.st-brand-family__image {
+    z-index: 0;
+    object-fit: cover;
+}
+
+.st-brand-family__shade {
+    z-index: 1;
+    background:
+        linear-gradient(0deg, rgba(255, 255, 255, .96) 0%, rgba(255, 255, 255, .82) 38%, rgba(255, 255, 255, .04) 100%),
+        linear-gradient(110deg, rgba(245, 239, 243, .48), transparent 70%);
+}
+
+.st-brand-family__copy {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 520px);
 }
 
 .st-brand-family__parent h1 {
     margin: 0;
-    color: #FFFFFF;
-    font-size: clamp(1.25rem, 5vw, 2rem);
+    color: #141414;
+    font-size: clamp(1.55rem, 5vw, 2.4rem);
     font-weight: 800;
     letter-spacing: -.025em;
     line-height: 1.15;
@@ -1963,19 +1992,38 @@ body.home-media-portal .ed-support-fab {
 }
 
 .st-brand-family__parent p {
-    margin: 12px 0 0;
-    color: #B3B3B3;
+    margin: 8px 0 0;
+    color: #545658;
     font-size: 13px;
     font-weight: 500;
     line-height: 1.3;
     text-transform: uppercase;
 }
 
+.st-brand-family__button {
+    display: inline-flex;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    margin-top: 16px;
+    padding: 0 16px;
+    border-radius: 8px;
+    background: var(--st-pink);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.st-brand-family__button:hover {
+    background: #E23C87;
+}
+
 .st-brand-family__flow {
     display: flex;
     justify-content: center;
     margin: 10px 0;
-    color: #FFFFFF;
+    color: #141414;
     font-size: 25px;
     line-height: 1;
 }
@@ -1991,17 +2039,18 @@ body.home-media-portal .ed-support-fab {
     padding: 16px;
     border-radius: 16px;
     background: var(--st-card);
-    color: #FFFFFF;
+    color: #141414;
     text-align: center;
     text-decoration: none;
     transition: background-color .18s ease;
 }
 
 .st-brand-card:hover {
-    background: #292429;
+    background: #E8E6E7;
 }
 
 .st-brand-card:focus-visible,
+.st-brand-family__button:focus-visible,
 .st-button:focus-visible,
 .st-hero__media:focus-visible,
 .st-story:focus-visible,
@@ -2021,7 +2070,7 @@ body.home-media-portal .ed-support-fab {
 
 .st-brand-card__title {
     margin: 0;
-    color: #FFFFFF;
+    color: #141414;
     font-size: clamp(.85rem, 2.8vw, 1.15rem);
     font-weight: 800;
     line-height: 1.35;
@@ -2030,7 +2079,7 @@ body.home-media-portal .ed-support-fab {
 
 .st-brand-card__description {
     margin: 8px 0 0;
-    color: #B3B3B3;
+    color: #545658;
     font-size: clamp(.75rem, 2.4vw, .95rem);
     line-height: 1.35;
 }
@@ -2050,7 +2099,7 @@ body.home-media-portal .ed-support-fab {
     padding: 10px 12px;
     border: 1px solid transparent;
     border-radius: 8px;
-    color: #FFFFFF;
+    color: #141414;
     font-size: clamp(.75rem, 2.7vw, .95rem);
     font-weight: 700;
     line-height: 1.2;
@@ -2060,6 +2109,7 @@ body.home-media-portal .ed-support-fab {
 
 .st-button--primary {
     background: var(--st-pink);
+    color: #FFFFFF;
 }
 
 .st-button--primary:hover {
@@ -2067,27 +2117,27 @@ body.home-media-portal .ed-support-fab {
 }
 
 .st-button--secondary {
-    border-color: #444444;
+    border-color: #B8B8B8;
     background: transparent;
-    color: #E5E5E5;
+    color: #545658;
 }
 
 .st-button--secondary:hover {
     border-color: #777777;
-    background: #1C181C;
+    background: #F1F1F1;
 }
 
 .st-hero {
     overflow: hidden;
     border-radius: 16px;
-    background: #1E1E1E;
+    background: #F1F1F1;
 }
 
 .st-hero__media {
     position: relative;
     display: block;
     aspect-ratio: 16 / 9;
-    color: #FFFFFF;
+    color: #141414;
 }
 
 .st-hero__media img {
@@ -2103,8 +2153,8 @@ body.home-media-portal .ed-support-fab {
     left: 14px;
     padding: 3px 6px;
     border-radius: 4px;
-    background: rgba(0, 0, 0, .48);
-    color: #FFFFFF;
+    background: rgba(255, 255, 255, .82);
+    color: #141414;
     font-size: 12px;
     font-weight: 700;
     line-height: 1.2;
@@ -2116,7 +2166,7 @@ body.home-media-portal .ed-support-fab {
 
 .st-section-title {
     margin: 0 0 16px;
-    color: #FFFFFF;
+    color: #141414;
     font-size: clamp(1.1rem, 4vw, 1.4rem);
     font-weight: 800;
     line-height: 1.2;
@@ -2141,7 +2191,7 @@ body.home-media-portal .ed-support-fab {
     overflow: hidden;
     aspect-ratio: 16 / 9;
     border-radius: 12px;
-    background: #1E1E1E;
+    background: #F1F1F1;
 }
 
 .st-story__image img {
@@ -2158,7 +2208,7 @@ body.home-media-portal .ed-support-fab {
 
 .st-story__title {
     margin: 10px 0 0;
-    color: #FFFFFF;
+    color: #141414;
     font-size: clamp(.95rem, 3.2vw, 1.2rem);
     font-weight: 750;
     line-height: 1.25;
@@ -2167,7 +2217,7 @@ body.home-media-portal .ed-support-fab {
 .st-story__description {
     overflow: hidden;
     margin: 4px 0 0;
-    color: #B3B3B3;
+    color: #545658;
     font-size: clamp(.8rem, 2.7vw, 1rem);
     line-height: 1.4;
     text-overflow: ellipsis;
@@ -2177,7 +2227,7 @@ body.home-media-portal .ed-support-fab {
 .st-latest {
     margin-top: 28px;
     padding-bottom: 24px;
-    border-bottom: 1px solid #222222;
+    border-bottom: 1px solid #DCDCDC;
 }
 
 .st-latest__story {
@@ -2194,7 +2244,7 @@ body.home-media-portal .ed-support-fab {
     width: 80px;
     height: 80px;
     border-radius: 12px;
-    background: #1E1E1E;
+    background: #F1F1F1;
     object-fit: cover;
 }
 
@@ -2205,14 +2255,14 @@ body.home-media-portal .ed-support-fab {
 }
 
 .st-latest__headline {
-    color: #FFFFFF;
+    color: #141414;
     font-size: clamp(1rem, 3.7vw, 1.35rem);
     font-weight: 750;
     line-height: 1.35;
 }
 
 .st-latest__description {
-    color: #B3B3B3;
+    color: #545658;
     font-size: clamp(.82rem, 2.9vw, 1rem);
     line-height: 1.4;
 }
@@ -2226,7 +2276,7 @@ body.home-media-portal .ed-support-fab {
 
 .st-donation h2 {
     margin: 0;
-    color: #FFFFFF;
+    color: #141414;
     font-size: clamp(1.45rem, 5vw, 2rem);
     font-weight: 800;
     line-height: 1.2;
@@ -2234,7 +2284,7 @@ body.home-media-portal .ed-support-fab {
 
 .st-donation p {
     margin: 12px 0 16px;
-    color: #D0CCD0;
+    color: #545658;
     font-size: 1rem;
     line-height: 1.5;
 }
@@ -2266,6 +2316,11 @@ body.home-media-portal .ed-support-fab {
 
     .st-brand-card {
         padding: 14px 10px;
+    }
+
+    .st-brand-family__parent {
+        min-height: 240px;
+        padding: 18px;
     }
 
     .st-portal__actions {

@@ -25,15 +25,20 @@
         new { Title = "STAR TALK JUNIOR", Description = "Children's programming", Icon = "junior" },
         new { Title = "STAR TALK DIGITAL", Description = "Technology & digital media", Icon = "digital" }
     };
-    Func<string, string> image = url => string.IsNullOrWhiteSpace(url) ? "/images/logo.png" : url;
+    Func<string?, string> image = url => string.IsNullOrWhiteSpace(url) ? "/images/logo.png" : url;
 }
 
 <div class="st-portal">
     <div class="st-portal__shell">
         <section class="st-brand-family" aria-label="Star Talk media brands">
             <header class="st-brand-family__parent">
-                <h1>STAR TALK SESSIONS LTD</h1>
-                <p>PARENT MEDIA BRAND</p>
+                <img class="st-brand-family__image" src="@image(latestStory?.ImageUrl ?? hero?.ImageUrl)" alt="" fetchpriority="high" />
+                <span class="st-brand-family__shade" aria-hidden="true"></span>
+                <div class="st-brand-family__copy">
+                    <h1>STAR TALK SESSIONS LTD</h1>
+                    <p>PARENT MEDIA BRAND</p>
+                    <a class="st-brand-family__button" href="/humanity">Explore Live Platforms</a>
+                </div>
             </header>
 
             <div class="st-brand-family__flow" aria-hidden="true">↓</div>
